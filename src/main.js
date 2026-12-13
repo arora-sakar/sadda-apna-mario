@@ -4,26 +4,52 @@ import { Game } from './game.js';
 
 const canvas = document.getElementById('stage');
 const statusEl = document.getElementById('status');
+const devBadgeEl = document.getElementById('dev-badge');
 const charSelectEl = document.getElementById('char-select');
 const btnHeroEl = document.getElementById('btn-hero');
 const btnContactEl = document.getElementById('btn-contact');
 const btnHitboxEl = document.getElementById('btn-hitbox');
 const btnMuteEl = document.getElementById('btn-mute');
 const btnRestartEl = document.getElementById('btn-restart');
+const devOnlyEls = document.querySelectorAll('.dev-only');
+
+const USER_STATUS_TEXT =
+  'Move: A/D or Arrows | Jump: Space/W/Up | Crouch/Crawl: S/Down | Attack/Fireball: J/X/Z | [C] Heroes';
+const DEV_STATUS_TEXT =
+  'DEV MODE | [V] Contact Sheet | [H] Hitboxes | [Alt+Shift+D] Exit Dev Mode';
 
 let game = null;
 let overlay = null;
+let devMode = false;
 let lastTime = performance.now();
+
+function setDevMode(next) {
+  devMode = Boolean(next);
+  if (game) game.setDevMode(devMode);
+  if (!devMode && overlay && overlay.visible) {
+    overlay.visible = false;
+  }
+  syncToolbarUI();
+}
 
 function syncToolbarUI() {
   if (!game || !overlay) return;
   charSelectEl.value = game.selectedCharacterId;
   btnHeroEl.classList.toggle('active', game.mode === 'select' && !overlay.visible);
-  btnContactEl.textContent = overlay.visible ? 'Resume [V]' : 'Contact Sheet [V]';
-  btnContactEl.classList.toggle('active', overlay.visible);
-  btnHitboxEl.textContent = game.showHitboxes ? 'Hitboxes: ON [H]' : 'Hitboxes: OFF [H]';
-  btnHitboxEl.classList.toggle('active', game.showHitboxes);
   btnMuteEl.textContent = game.sfx.muted ? 'Sound: OFF [M]' : 'Sound: ON [M]';
+
+  devBadgeEl.hidden = !devMode;
+  for (const el of devOnlyEls) {
+    el.hidden = !devMode;
+  }
+  statusEl.textContent = devMode ? DEV_STATUS_TEXT : USER_STATUS_TEXT;
+
+  if (devMode) {
+    btnContactEl.textContent = overlay.visible ? 'Resume [V]' : 'Contact Sheet [V]';
+    btnContactEl.classList.toggle('active', overlay.visible);
+    btnHitboxEl.textContent = game.showHitboxes ? 'Hitboxes: ON [H]' : 'Hitboxes: OFF [H]';
+    btnHitboxEl.classList.toggle('active', game.showHitboxes);
+  }
 }
 
 function getCanvasPoint(e) {
@@ -43,7 +69,7 @@ function tick(now) {
       game.update(dt);
     }
     game.render();
-    if (overlay.visible) {
+    if (devMode && overlay.visible) {
       overlay.render(game.ctx);
     }
   }
@@ -55,7 +81,6 @@ async function init() {
   try {
     const atlas = await SpriteAtlas.load('./assets/sprites/atlas.json');
 
-    // Populate toolbar quick character switcher
     charSelectEl.innerHTML = '';
     for (const ch of atlas.characters) {
       const opt = document.createElement('option');
@@ -71,8 +96,6 @@ async function init() {
     });
     overlay = new DebugSpriteOverlay(atlas, canvas);
 
-    statusEl.textContent =
-      'Move: A/D or Arrows | Jump: Space/W/Up | Crouch/Crawl: S/Down | Attack/Fireball: J/X/Z | [C] Heroes | [V] Sprites';
     syncToolbarUI();
   } catch (err) {
     statusEl.textContent = `Failed to load game assets: ${err.message}`;
@@ -83,18 +106,29 @@ async function init() {
   const BLOCKED_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space']);
 
   window.addEventListener('keydown', (e) => {
+    // Secret Developer Mode toggle: Alt/Option + Shift + D
+    if (!e.repeat && e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyD') {
+      e.preventDefault();
+      game.sfx.unlock();
+      setDevMode(!devMode);
+      if (devMode) game.sfx.checkpoint();
+      else game.sfx.bump();
+      game.keys.clear();
+      return;
+    }
+
     if (document.activeElement === charSelectEl && e.code !== 'Escape') return;
     if (BLOCKED_KEYS.has(e.code)) e.preventDefault();
     game.sfx.unlock();
 
     if (!e.repeat) {
-      if (e.code === 'KeyV') {
+      if (devMode && e.code === 'KeyV') {
         overlay.toggle();
         game.keys.clear();
         syncToolbarUI();
         return;
       }
-      if (e.code === 'KeyH') {
+      if (devMode && e.code === 'KeyH') {
         game.showHitboxes = !game.showHitboxes;
         overlay.showHitboxes = game.showHitboxes;
         overlay.showBounds = game.showHitboxes;
@@ -130,7 +164,6 @@ async function init() {
     if (game) game.keys.clear();
   });
 
-  // Mouse interaction on Canvas Character Select screen
   canvas.addEventListener('mousemove', (e) => {
     if (!game || !overlay || overlay.visible) return;
     if (game.mode === 'select') {
@@ -151,7 +184,6 @@ async function init() {
     }
   });
 
-  // Toolbar controls
   charSelectEl.addEventListener('change', () => {
     game.sfx.unlock();
     game.setCharacter(charSelectEl.value, { announce: true });
@@ -172,6 +204,7 @@ async function init() {
   });
 
   btnContactEl.addEventListener('click', () => {
+    if (!devMode) return;
     overlay.toggle();
     game.keys.clear();
     syncToolbarUI();
@@ -179,6 +212,7 @@ async function init() {
   });
 
   btnHitboxEl.addEventListener('click', () => {
+    if (!devMode) return;
     game.showHitboxes = !game.showHitboxes;
     overlay.showHitboxes = game.showHitboxes;
     overlay.showBounds = game.showHitboxes;

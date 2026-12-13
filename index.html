@@ -9,17 +9,20 @@
   <body>
     <header>
       <div class="title-group">
-        <h1>Sadda Apna Mario</h1>
+        <div class="title-row">
+          <h1>Sadda Apna Mario</h1>
+          <span id="dev-badge" class="dev-badge" hidden>DEV MODE</span>
+        </div>
         <p id="status">Loading heroes &amp; stage...</p>
       </div>
       <div class="controls">
         <select id="char-select" aria-label="Choose character"></select>
         <button id="btn-hero" type="button">Hero Select [C]</button>
-        <button id="btn-contact" type="button">Contact Sheet [V]</button>
-        <button id="btn-hitbox" type="button">Hitboxes: OFF [H]</button>
         <button id="btn-mute" type="button">Sound: ON [M]</button>
         <button id="btn-restart" type="button">Restart [R]</button>
-        <a class="btn" href="./debug_sprites_preview.png" target="_blank" rel="noopener">Preview PNG</a>
+        <button id="btn-contact" class="dev-only" type="button" hidden>Contact Sheet [V]</button>
+        <button id="btn-hitbox" class="dev-only" type="button" hidden>Hitboxes: OFF [H]</button>
+        <a id="link-preview" class="btn dev-only" href="./debug_sprites_preview.png" target="_blank" rel="noopener" hidden>Preview PNG</a>
       </div>
     </header>
     <main>

@@ -29,7 +29,11 @@ export class Game {
     this.onCharacterChange = opts.onCharacterChange || null;
     this.onModeChange = opts.onModeChange || null;
 
+    this.devMode = false;
     this.showHitboxes = false;
+    this.toastText = '';
+    this.toastColor = '#fde047';
+    this.toastTimer = 0;
     this.keys = new Set();
     this.prevKeys = new Set();
 
@@ -61,6 +65,23 @@ export class Game {
     } catch {
       // Ignore storage errors in restricted contexts
     }
+  }
+
+  setDevMode(enabled) {
+    this.devMode = Boolean(enabled);
+    if (!this.devMode) {
+      this.showHitboxes = false;
+    }
+    this.showToast(
+      this.devMode ? 'DEVELOPER MODE ON  ([V] Sprites  |  [H] Hitboxes)' : 'USER MODE',
+      this.devMode ? '#fde047' : '#94a3b8'
+    );
+  }
+
+  showToast(text, color = '#fde047', duration = 2.0) {
+    this.toastText = text;
+    this.toastColor = color;
+    this.toastTimer = duration;
   }
 
   getSelectedCharacter() {
@@ -343,6 +364,7 @@ export class Game {
   update(dt) {
     this.elapsed += dt;
     if (this.introHintTimer > 0) this.introHintTimer = Math.max(0, this.introHintTimer - dt);
+    if (this.toastTimer > 0) this.toastTimer = Math.max(0, this.toastTimer - dt);
 
     if (this.mode === 'select') {
       const chars = this.atlas.characters;
@@ -1214,6 +1236,24 @@ export class Game {
       else if (this.mode === 'gameover') this._renderEndOverlay(ctx, W, H, false);
     }
 
+    if (this.toastTimer > 0 && this.toastText) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, this.toastTimer * 2);
+      ctx.font = 'bold 13px ui-monospace, SFMono-Regular, Menlo, monospace';
+      const tw = Math.ceil(ctx.measureText(this.toastText).width) + 28;
+      const tx = Math.round((W - tw) / 2);
+      const ty = H - 72;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      ctx.fillRect(tx, ty, tw, 30);
+      ctx.strokeStyle = this.toastColor;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(tx + 0.5, ty + 0.5, tw - 1, 29);
+      ctx.fillStyle = this.toastColor;
+      ctx.textAlign = 'center';
+      ctx.fillText(this.toastText, W / 2, ty + 19);
+      ctx.restore();
+    }
+
     ctx.restore();
   }
 
@@ -1405,7 +1445,9 @@ export class Game {
       ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textAlign = 'center';
       ctx.fillText(
-        'MOVE: A/D or Arrows  |  JUMP: Space/W/Up  |  CROUCH/CRAWL: S/Down  |  STRIKE / FIREBALL: J/X/Z  |  [C] Switch Hero  |  [V] Sprites  |  [H] Hitboxes',
+        this.devMode
+          ? 'MOVE: A/D or Arrows  |  JUMP: Space/W/Up  |  CROUCH/CRAWL: S/Down  |  STRIKE / FIREBALL: J/X/Z  |  [C] Hero  |  [V] Sprites  |  [H] Hitboxes'
+          : 'MOVE: A/D or Arrows  |  JUMP: Space/W/Up  |  CROUCH/CRAWL: S/Down  |  STRIKE / FIREBALL: J/X/Z  |  [C] Switch Hero',
         W / 2,
         H - 21
       );
@@ -1578,9 +1620,11 @@ export class Game {
       ctx.fillText(`PLAY AS ${selectedHero.name.toUpperCase()}  [ENTER]`, W / 2, btnY + 30);
     }
 
-    ctx.fillStyle = '#64748b';
-    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillText('Press [V] anytime to inspect the multi-character sprite contact sheet', W / 2, py + panelH - 18);
+    if (this.devMode) {
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText('DEV MODE ACTIVE  |  [V] Contact Sheet  |  [H] Hitboxes  |  [Alt+Shift+D] User Mode', W / 2, py + panelH - 18);
+    }
 
     ctx.restore();
   }
