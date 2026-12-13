@@ -1,0 +1,2472 @@
+{
+  "generatedAt": "2026-12-13T08:16:05.991Z",
+  "sheets": {
+    "character": {
+      "path": "assets/character_sheet.png",
+      "width": 2720,
+      "height": 1530
+    },
+    "tileset": {
+      "path": "assets/tileset_sheet.png",
+      "width": 2720,
+      "height": 1530
+    }
+  },
+  "animations": {
+    "player_idle": [
+      "char_idle_0",
+      "char_idle_1",
+      "char_idle_2",
+      "char_idle_3"
+    ],
+    "player_run": [
+      "char_run_0",
+      "char_run_1",
+      "char_run_2",
+      "char_run_3",
+      "char_run_4",
+      "char_run_5"
+    ],
+    "player_jump": [
+      "char_jump_0_takeoff",
+      "char_jump_1_rise",
+      "char_jump_2_apex",
+      "char_jump_3_fall",
+      "char_jump_4_land",
+      "char_jump_5_recover"
+    ],
+    "player_crouch": [
+      "char_crouch_0",
+      "char_crouch_1"
+    ],
+    "player_crawl": [
+      "char_crawl_0",
+      "char_crawl_1"
+    ],
+    "player_attack": [
+      "char_attack_strike",
+      "char_attack_fireball_punch"
+    ],
+    "player_hurt": [
+      "char_hurt_0",
+      "char_hurt_1_knockback"
+    ],
+    "player_victory": [
+      "char_victory"
+    ],
+    "block_question": [
+      "block_question_0",
+      "block_question_1"
+    ],
+    "coin_spin": [
+      "coin_spin_0",
+      "coin_spin_1",
+      "coin_spin_2",
+      "coin_spin_3"
+    ],
+    "enemy_robot_walk": [
+      "enemy_robot_walk_0",
+      "enemy_robot_walk_1",
+      "enemy_robot_walk_2"
+    ],
+    "enemy_bee_fly": [
+      "enemy_bee_fly_0",
+      "enemy_bee_fly_1",
+      "enemy_bee_fly_2"
+    ]
+  },
+  "sprites": {
+    "char_idle_0": {
+      "name": "char_idle_0",
+      "sheet": "character",
+      "row": 1,
+      "group": "idle",
+      "role": "Idle Frame 1",
+      "file": "assets/sprites/character/char_idle_0.png",
+      "source": {
+        "x": 621,
+        "y": 80,
+        "w": 110,
+        "h": 238
+      },
+      "w": 110,
+      "h": 238,
+      "anchor": {
+        "x": 55,
+        "y": 238
+      },
+      "hitbox": {
+        "x": 22,
+        "y": 19,
+        "w": 66,
+        "h": 214
+      }
+    },
+    "char_idle_1": {
+      "name": "char_idle_1",
+      "sheet": "character",
+      "row": 1,
+      "group": "idle",
+      "role": "Idle Frame 2",
+      "file": "assets/sprites/character/char_idle_1.png",
+      "source": {
+        "x": 892,
+        "y": 80,
+        "w": 111,
+        "h": 238
+      },
+      "w": 111,
+      "h": 238,
+      "anchor": {
+        "x": 56,
+        "y": 238
+      },
+      "hitbox": {
+        "x": 22,
+        "y": 19,
+        "w": 67,
+        "h": 214
+      }
+    },
+    "char_idle_2": {
+      "name": "char_idle_2",
+      "sheet": "character",
+      "row": 1,
+      "group": "idle",
+      "role": "Idle Frame 3",
+      "file": "assets/sprites/character/char_idle_2.png",
+      "source": {
+        "x": 1164,
+        "y": 79,
+        "w": 114,
+        "h": 239
+      },
+      "w": 114,
+      "h": 239,
+      "anchor": {
+        "x": 57,
+        "y": 239
+      },
+      "hitbox": {
+        "x": 23,
+        "y": 19,
+        "w": 68,
+        "h": 215
+      }
+    },
+    "char_idle_3": {
+      "name": "char_idle_3",
+      "sheet": "character",
+      "row": 1,
+      "group": "idle",
+      "role": "Idle Frame 4",
+      "file": "assets/sprites/character/char_idle_3.png",
+      "source": {
+        "x": 1437,
+        "y": 80,
+        "w": 111,
+        "h": 238
+      },
+      "w": 111,
+      "h": 238,
+      "anchor": {
+        "x": 56,
+        "y": 238
+      },
+      "hitbox": {
+        "x": 22,
+        "y": 19,
+        "w": 67,
+        "h": 214
+      }
+    },
+    "char_run_0": {
+      "name": "char_run_0",
+      "sheet": "character",
+      "row": 2,
+      "group": "run",
+      "role": "Run Frame 1",
+      "file": "assets/sprites/character/char_run_0.png",
+      "source": {
+        "x": 592,
+        "y": 373,
+        "w": 181,
+        "h": 227
+      },
+      "w": 181,
+      "h": 227,
+      "anchor": {
+        "x": 91,
+        "y": 227
+      },
+      "hitbox": {
+        "x": 36,
+        "y": 18,
+        "w": 109,
+        "h": 204
+      }
+    },
+    "char_run_1": {
+      "name": "char_run_1",
+      "sheet": "character",
+      "row": 2,
+      "group": "run",
+      "role": "Run Frame 2",
+      "file": "assets/sprites/character/char_run_1.png",
+      "source": {
+        "x": 864,
+        "y": 374,
+        "w": 183,
+        "h": 227
+      },
+      "w": 183,
+      "h": 227,
+      "anchor": {
+        "x": 92,
+        "y": 227
+      },
+      "hitbox": {
+        "x": 37,
+        "y": 18,
+        "w": 110,
+        "h": 204
+      }
+    },
+    "char_run_2": {
+      "name": "char_run_2",
+      "sheet": "character",
+      "row": 2,
+      "group": "run",
+      "role": "Run Frame 3",
+      "file": "assets/sprites/character/char_run_2.png",
+      "source": {
+        "x": 1130,
+        "y": 371,
+        "w": 192,
+        "h": 226
+      },
+      "w": 192,
+      "h": 226,
+      "anchor": {
+        "x": 96,
+        "y": 226
+      },
+      "hitbox": {
+        "x": 38,
+        "y": 18,
+        "w": 115,
+        "h": 203
+      }
+    },
+    "char_run_3": {
+      "name": "char_run_3",
+      "sheet": "character",
+      "row": 2,
+      "group": "run",
+      "role": "Run Frame 4",
+      "file": "assets/sprites/character/char_run_3.png",
+      "source": {
+        "x": 1415,
+        "y": 372,
+        "w": 161,
+        "h": 229
+      },
+      "w": 161,
+      "h": 229,
+      "anchor": {
+        "x": 81,
+        "y": 229
+      },
+      "hitbox": {
+        "x": 32,
+        "y": 18,
+        "w": 97,
+        "h": 206
+      }
+    },
+    "char_run_4": {
+      "name": "char_run_4",
+      "sheet": "character",
+      "row": 2,
+      "group": "run",
+      "role": "Run Frame 5",
+      "file": "assets/sprites/character/char_run_4.png",
+      "source": {
+        "x": 1683,
+        "y": 373,
+        "w": 162,
+        "h": 227
+      },
+      "w": 162,
+      "h": 227,
+      "anchor": {
+        "x": 81,
+        "y": 227
+      },
+      "hitbox": {
+        "x": 32,
+        "y": 18,
+        "w": 97,
+        "h": 204
+      }
+    },
+    "char_run_5": {
+      "name": "char_run_5",
+      "sheet": "character",
+      "row": 2,
+      "group": "run",
+      "role": "Run Frame 6",
+      "file": "assets/sprites/character/char_run_5.png",
+      "source": {
+        "x": 1948,
+        "y": 376,
+        "w": 191,
+        "h": 224
+      },
+      "w": 191,
+      "h": 224,
+      "anchor": {
+        "x": 96,
+        "y": 224
+      },
+      "hitbox": {
+        "x": 38,
+        "y": 18,
+        "w": 115,
+        "h": 202
+      }
+    },
+    "char_jump_0_takeoff": {
+      "name": "char_jump_0_takeoff",
+      "sheet": "character",
+      "row": 3,
+      "group": "jump",
+      "role": "Jump Takeoff",
+      "file": "assets/sprites/character/char_jump_0_takeoff.png",
+      "source": {
+        "x": 586,
+        "y": 685,
+        "w": 189,
+        "h": 217
+      },
+      "w": 189,
+      "h": 217,
+      "anchor": {
+        "x": 95,
+        "y": 217
+      },
+      "hitbox": {
+        "x": 38,
+        "y": 17,
+        "w": 113,
+        "h": 195
+      }
+    },
+    "char_jump_1_rise": {
+      "name": "char_jump_1_rise",
+      "sheet": "character",
+      "row": 3,
+      "group": "jump",
+      "role": "Jump Rise",
+      "file": "assets/sprites/character/char_jump_1_rise.png",
+      "source": {
+        "x": 860,
+        "y": 656,
+        "w": 186,
+        "h": 236
+      },
+      "w": 186,
+      "h": 236,
+      "anchor": {
+        "x": 93,
+        "y": 236
+      },
+      "hitbox": {
+        "x": 37,
+        "y": 19,
+        "w": 112,
+        "h": 212
+      }
+    },
+    "char_jump_2_apex": {
+      "name": "char_jump_2_apex",
+      "sheet": "character",
+      "row": 3,
+      "group": "jump",
+      "role": "Jump Apex",
+      "file": "assets/sprites/character/char_jump_2_apex.png",
+      "source": {
+        "x": 1127,
+        "y": 647,
+        "w": 192,
+        "h": 230
+      },
+      "w": 192,
+      "h": 230,
+      "anchor": {
+        "x": 96,
+        "y": 230
+      },
+      "hitbox": {
+        "x": 38,
+        "y": 18,
+        "w": 115,
+        "h": 207
+      }
+    },
+    "char_jump_3_fall": {
+      "name": "char_jump_3_fall",
+      "sheet": "character",
+      "row": 3,
+      "group": "jump",
+      "role": "Jump Fall",
+      "file": "assets/sprites/character/char_jump_3_fall.png",
+      "source": {
+        "x": 1394,
+        "y": 668,
+        "w": 192,
+        "h": 218
+      },
+      "w": 192,
+      "h": 218,
+      "anchor": {
+        "x": 96,
+        "y": 218
+      },
+      "hitbox": {
+        "x": 38,
+        "y": 17,
+        "w": 115,
+        "h": 196
+      }
+    },
+    "char_jump_4_land": {
+      "name": "char_jump_4_land",
+      "sheet": "character",
+      "row": 3,
+      "group": "jump",
+      "role": "Land Squash",
+      "file": "assets/sprites/character/char_jump_4_land.png",
+      "source": {
+        "x": 1677,
+        "y": 706,
+        "w": 168,
+        "h": 196
+      },
+      "w": 168,
+      "h": 196,
+      "anchor": {
+        "x": 84,
+        "y": 196
+      },
+      "hitbox": {
+        "x": 34,
+        "y": 16,
+        "w": 101,
+        "h": 176
+      }
+    },
+    "char_jump_5_recover": {
+      "name": "char_jump_5_recover",
+      "sheet": "character",
+      "row": 3,
+      "group": "jump",
+      "role": "Land Recover",
+      "file": "assets/sprites/character/char_jump_5_recover.png",
+      "source": {
+        "x": 1955,
+        "y": 690,
+        "w": 149,
+        "h": 212
+      },
+      "w": 149,
+      "h": 212,
+      "anchor": {
+        "x": 75,
+        "y": 212
+      },
+      "hitbox": {
+        "x": 30,
+        "y": 17,
+        "w": 89,
+        "h": 191
+      }
+    },
+    "char_crouch_0": {
+      "name": "char_crouch_0",
+      "sheet": "character",
+      "row": 4,
+      "group": "crouch",
+      "role": "Crouch Kneel",
+      "file": "assets/sprites/character/char_crouch_0.png",
+      "source": {
+        "x": 602,
+        "y": 980,
+        "w": 139,
+        "h": 185
+      },
+      "w": 139,
+      "h": 185,
+      "anchor": {
+        "x": 70,
+        "y": 185
+      },
+      "hitbox": {
+        "x": 25,
+        "y": 22,
+        "w": 89,
+        "h": 159
+      }
+    },
+    "char_crawl_0": {
+      "name": "char_crawl_0",
+      "sheet": "character",
+      "row": 4,
+      "group": "crawl",
+      "role": "Crawl Frame 1",
+      "file": "assets/sprites/character/char_crawl_0.png",
+      "source": {
+        "x": 846,
+        "y": 1011,
+        "w": 179,
+        "h": 154
+      },
+      "w": 179,
+      "h": 154,
+      "anchor": {
+        "x": 90,
+        "y": 154
+      },
+      "hitbox": {
+        "x": 25,
+        "y": 34,
+        "w": 129,
+        "h": 117
+      }
+    },
+    "char_crawl_1": {
+      "name": "char_crawl_1",
+      "sheet": "character",
+      "row": 4,
+      "group": "crawl",
+      "role": "Crawl Frame 2",
+      "file": "assets/sprites/character/char_crawl_1.png",
+      "source": {
+        "x": 1095,
+        "y": 1021,
+        "w": 267,
+        "h": 144
+      },
+      "w": 267,
+      "h": 144,
+      "anchor": {
+        "x": 134,
+        "y": 144
+      },
+      "hitbox": {
+        "x": 37,
+        "y": 32,
+        "w": 192,
+        "h": 109
+      }
+    },
+    "char_crouch_1": {
+      "name": "char_crouch_1",
+      "sheet": "character",
+      "row": 4,
+      "group": "crouch",
+      "role": "Crouch Rise",
+      "file": "assets/sprites/character/char_crouch_1.png",
+      "source": {
+        "x": 1427,
+        "y": 965,
+        "w": 139,
+        "h": 200
+      },
+      "w": 139,
+      "h": 200,
+      "anchor": {
+        "x": 70,
+        "y": 200
+      },
+      "hitbox": {
+        "x": 25,
+        "y": 24,
+        "w": 89,
+        "h": 172
+      }
+    },
+    "char_attack_strike": {
+      "name": "char_attack_strike",
+      "sheet": "character",
+      "row": 5,
+      "group": "attack",
+      "role": "Palm Strike / Windup",
+      "file": "assets/sprites/character/char_attack_strike.png",
+      "source": {
+        "x": 586,
+        "y": 1234,
+        "w": 198,
+        "h": 226
+      },
+      "w": 198,
+      "h": 226,
+      "anchor": {
+        "x": 99,
+        "y": 226
+      },
+      "hitbox": {
+        "x": 40,
+        "y": 18,
+        "w": 119,
+        "h": 203
+      }
+    },
+    "char_attack_fireball_punch": {
+      "name": "char_attack_fireball_punch",
+      "sheet": "character",
+      "row": 5,
+      "group": "attack",
+      "role": "Fireball Punch (Full)",
+      "file": "assets/sprites/character/char_attack_fireball_punch.png",
+      "source": {
+        "x": 856,
+        "y": 1238,
+        "w": 314,
+        "h": 222
+      },
+      "w": 314,
+      "h": 222,
+      "anchor": {
+        "x": 157,
+        "y": 222
+      },
+      "hitbox": {
+        "x": 25,
+        "y": 18,
+        "w": 138,
+        "h": 200
+      }
+    },
+    "char_attack_punch_only": {
+      "name": "char_attack_punch_only",
+      "sheet": "character",
+      "row": 5,
+      "group": "attack",
+      "role": "Punch (No Fireball)",
+      "file": "assets/sprites/character/char_attack_punch_only.png",
+      "source": {
+        "x": 856,
+        "y": 1238,
+        "w": 201,
+        "h": 222
+      },
+      "w": 201,
+      "h": 222,
+      "anchor": {
+        "x": 101,
+        "y": 222
+      },
+      "hitbox": {
+        "x": 40,
+        "y": 18,
+        "w": 121,
+        "h": 200
+      }
+    },
+    "char_fireball_blast": {
+      "name": "char_fireball_blast",
+      "sheet": "character",
+      "row": 5,
+      "group": "vfx",
+      "role": "Punch Fireball FX",
+      "file": "assets/sprites/character/char_fireball_blast.png",
+      "source": {
+        "x": 1059,
+        "y": 1288,
+        "w": 111,
+        "h": 76
+      },
+      "w": 111,
+      "h": 76,
+      "anchor": {
+        "x": 56,
+        "y": 76
+      },
+      "hitbox": {
+        "x": 22,
+        "y": 6,
+        "w": 67,
+        "h": 68
+      }
+    },
+    "char_hurt_0": {
+      "name": "char_hurt_0",
+      "sheet": "character",
+      "row": 5,
+      "group": "hurt",
+      "role": "Hurt Recoil",
+      "file": "assets/sprites/character/char_hurt_0.png",
+      "source": {
+        "x": 1230,
+        "y": 1227,
+        "w": 176,
+        "h": 233
+      },
+      "w": 176,
+      "h": 233,
+      "anchor": {
+        "x": 88,
+        "y": 233
+      },
+      "hitbox": {
+        "x": 35,
+        "y": 19,
+        "w": 106,
+        "h": 210
+      }
+    },
+    "char_hurt_1_knockback": {
+      "name": "char_hurt_1_knockback",
+      "sheet": "character",
+      "row": 5,
+      "group": "hurt",
+      "role": "Knockback / Defeat",
+      "file": "assets/sprites/character/char_hurt_1_knockback.png",
+      "source": {
+        "x": 1476,
+        "y": 1227,
+        "w": 206,
+        "h": 231
+      },
+      "w": 206,
+      "h": 231,
+      "anchor": {
+        "x": 103,
+        "y": 231
+      },
+      "hitbox": {
+        "x": 41,
+        "y": 18,
+        "w": 124,
+        "h": 208
+      }
+    },
+    "char_victory": {
+      "name": "char_victory",
+      "sheet": "character",
+      "row": 5,
+      "group": "victory",
+      "role": "Victory Cheer",
+      "file": "assets/sprites/character/char_victory.png",
+      "source": {
+        "x": 1734,
+        "y": 1213,
+        "w": 179,
+        "h": 247
+      },
+      "w": 179,
+      "h": 247,
+      "anchor": {
+        "x": 90,
+        "y": 247
+      },
+      "hitbox": {
+        "x": 36,
+        "y": 20,
+        "w": 107,
+        "h": 222
+      }
+    },
+    "terrain_grass_main": {
+      "name": "terrain_grass_main",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "terrain",
+      "role": "Main grass/dirt block",
+      "file": "assets/sprites/tileset/terrain_grass_main.png",
+      "source": {
+        "x": 135,
+        "y": 178,
+        "w": 259,
+        "h": 145
+      },
+      "w": 259,
+      "h": 145,
+      "anchor": {
+        "x": 130,
+        "y": 145
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 259,
+        "h": 145
+      }
+    },
+    "terrain_grass_left_edge": {
+      "name": "terrain_grass_left_edge",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "terrain",
+      "role": "Top-left edge grass/dirt",
+      "file": "assets/sprites/tileset/terrain_grass_left_edge.png",
+      "source": {
+        "x": 429,
+        "y": 199,
+        "w": 116,
+        "h": 124
+      },
+      "w": 116,
+      "h": 124,
+      "anchor": {
+        "x": 58,
+        "y": 124
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 116,
+        "h": 124
+      }
+    },
+    "terrain_grass_right_edge": {
+      "name": "terrain_grass_right_edge",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "terrain",
+      "role": "Top-right edge grass/dirt",
+      "file": "assets/sprites/tileset/terrain_grass_right_edge.png",
+      "source": {
+        "x": 135,
+        "y": 369,
+        "w": 116,
+        "h": 134
+      },
+      "w": 116,
+      "h": 134,
+      "anchor": {
+        "x": 58,
+        "y": 134
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 116,
+        "h": 134
+      }
+    },
+    "terrain_grass_bottom_edge": {
+      "name": "terrain_grass_bottom_edge",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "terrain",
+      "role": "Bottom grass/dirt block",
+      "file": "assets/sprites/tileset/terrain_grass_bottom_edge.png",
+      "source": {
+        "x": 286,
+        "y": 369,
+        "w": 108,
+        "h": 133
+      },
+      "w": 108,
+      "h": 133,
+      "anchor": {
+        "x": 54,
+        "y": 133
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 108,
+        "h": 133
+      }
+    },
+    "terrain_grass_vertical_strip": {
+      "name": "terrain_grass_vertical_strip",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "terrain",
+      "role": "Vertical grass/dirt strip",
+      "file": "assets/sprites/tileset/terrain_grass_vertical_strip.png",
+      "source": {
+        "x": 429,
+        "y": 369,
+        "w": 116,
+        "h": 133
+      },
+      "w": 116,
+      "h": 133,
+      "anchor": {
+        "x": 58,
+        "y": 133
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 116,
+        "h": 133
+      }
+    },
+    "terrain_slope_up_right": {
+      "name": "terrain_slope_up_right",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "slopes",
+      "role": "Slope up-right (/)",
+      "file": "assets/sprites/tileset/terrain_slope_up_right.png",
+      "source": {
+        "x": 611,
+        "y": 199,
+        "w": 189,
+        "h": 124
+      },
+      "w": 189,
+      "h": 124,
+      "anchor": {
+        "x": 95,
+        "y": 124
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 189,
+        "h": 124
+      }
+    },
+    "terrain_slope_down_right": {
+      "name": "terrain_slope_down_right",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "slopes",
+      "role": "Slope down-right (\\)",
+      "file": "assets/sprites/tileset/terrain_slope_down_right.png",
+      "source": {
+        "x": 834,
+        "y": 199,
+        "w": 188,
+        "h": 124
+      },
+      "w": 188,
+      "h": 124,
+      "anchor": {
+        "x": 94,
+        "y": 124
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 124
+      }
+    },
+    "terrain_slope_ceil_left": {
+      "name": "terrain_slope_ceil_left",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "slopes",
+      "role": "Ceiling slope left (\\)",
+      "file": "assets/sprites/tileset/terrain_slope_ceil_left.png",
+      "source": {
+        "x": 611,
+        "y": 369,
+        "w": 188,
+        "h": 134
+      },
+      "w": 188,
+      "h": 134,
+      "anchor": {
+        "x": 94,
+        "y": 134
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 134
+      }
+    },
+    "terrain_slope_ceil_right": {
+      "name": "terrain_slope_ceil_right",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "slopes",
+      "role": "Ceiling slope right (/)",
+      "file": "assets/sprites/tileset/terrain_slope_ceil_right.png",
+      "source": {
+        "x": 834,
+        "y": 369,
+        "w": 188,
+        "h": 133
+      },
+      "w": 188,
+      "h": 133,
+      "anchor": {
+        "x": 94,
+        "y": 133
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 133
+      }
+    },
+    "platform_floating_island": {
+      "name": "platform_floating_island",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "platforms",
+      "role": "Floating grass island",
+      "file": "assets/sprites/tileset/platform_floating_island.png",
+      "source": {
+        "x": 1110,
+        "y": 199,
+        "w": 203,
+        "h": 84
+      },
+      "w": 203,
+      "h": 84,
+      "anchor": {
+        "x": 102,
+        "y": 84
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 203,
+        "h": 84
+      }
+    },
+    "platform_wooden_grate": {
+      "name": "platform_wooden_grate",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "platforms",
+      "role": "Wooden grate / bridge",
+      "file": "assets/sprites/tileset/platform_wooden_grate.png",
+      "source": {
+        "x": 1380,
+        "y": 199,
+        "w": 265,
+        "h": 60
+      },
+      "w": 265,
+      "h": 60,
+      "anchor": {
+        "x": 133,
+        "y": 60
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 265,
+        "h": 60
+      }
+    },
+    "platform_wooden_bench": {
+      "name": "platform_wooden_bench",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "platforms",
+      "role": "Wooden bench semi-solid",
+      "file": "assets/sprites/tileset/platform_wooden_bench.png",
+      "source": {
+        "x": 1092,
+        "y": 420,
+        "w": 240,
+        "h": 82
+      },
+      "w": 240,
+      "h": 82,
+      "anchor": {
+        "x": 120,
+        "y": 82
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 31
+      }
+    },
+    "platform_brick_small": {
+      "name": "platform_brick_small",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "platforms",
+      "role": "Small brick piece",
+      "file": "assets/sprites/tileset/platform_brick_small.png",
+      "source": {
+        "x": 1375,
+        "y": 420,
+        "w": 110,
+        "h": 82
+      },
+      "w": 110,
+      "h": 82,
+      "anchor": {
+        "x": 55,
+        "y": 82
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 110,
+        "h": 82
+      }
+    },
+    "platform_brick_column": {
+      "name": "platform_brick_column",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "platforms",
+      "role": "Tall brick column",
+      "file": "assets/sprites/tileset/platform_brick_column.png",
+      "source": {
+        "x": 1513,
+        "y": 351,
+        "w": 132,
+        "h": 152
+      },
+      "w": 132,
+      "h": 152,
+      "anchor": {
+        "x": 66,
+        "y": 152
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 132,
+        "h": 152
+      }
+    },
+    "pipe_vertical_tall": {
+      "name": "pipe_vertical_tall",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "pipes",
+      "role": "Green tall vertical pipe",
+      "file": "assets/sprites/tileset/pipe_vertical_tall.png",
+      "source": {
+        "x": 1766,
+        "y": 271,
+        "w": 129,
+        "h": 231
+      },
+      "w": 129,
+      "h": 231,
+      "anchor": {
+        "x": 65,
+        "y": 231
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 129,
+        "h": 231
+      }
+    },
+    "pipe_vertical_ceiling": {
+      "name": "pipe_vertical_ceiling",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "pipes",
+      "role": "Green ceiling pipe",
+      "file": "assets/sprites/tileset/pipe_vertical_ceiling.png",
+      "source": {
+        "x": 1907,
+        "y": 166,
+        "w": 130,
+        "h": 157
+      },
+      "w": 130,
+      "h": 157,
+      "anchor": {
+        "x": 65,
+        "y": 157
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 130,
+        "h": 157
+      }
+    },
+    "pipe_vertical_short": {
+      "name": "pipe_vertical_short",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "pipes",
+      "role": "Green short vertical pipe",
+      "file": "assets/sprites/tileset/pipe_vertical_short.png",
+      "source": {
+        "x": 1907,
+        "y": 354,
+        "w": 130,
+        "h": 148
+      },
+      "w": 130,
+      "h": 148,
+      "anchor": {
+        "x": 65,
+        "y": 148
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 130,
+        "h": 148
+      }
+    },
+    "pipe_horizontal": {
+      "name": "pipe_horizontal",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "pipes",
+      "role": "Green horizontal pipe",
+      "file": "assets/sprites/tileset/pipe_horizontal.png",
+      "source": {
+        "x": 2059,
+        "y": 355,
+        "w": 118,
+        "h": 148
+      },
+      "w": 118,
+      "h": 148,
+      "anchor": {
+        "x": 59,
+        "y": 148
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 118,
+        "h": 148
+      }
+    },
+    "hazard_spikes_cluster": {
+      "name": "hazard_spikes_cluster",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "hazards",
+      "role": "Metal spikes cluster (4)",
+      "file": "assets/sprites/tileset/hazard_spikes_cluster.png",
+      "source": {
+        "x": 2278,
+        "y": 239,
+        "w": 148,
+        "h": 84
+      },
+      "w": 148,
+      "h": 84,
+      "anchor": {
+        "x": 74,
+        "y": 84
+      },
+      "hitbox": {
+        "x": 12,
+        "y": 21,
+        "w": 124,
+        "h": 63
+      }
+    },
+    "hazard_spikes_tall": {
+      "name": "hazard_spikes_tall",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "hazards",
+      "role": "Taller spikes pair (2)",
+      "file": "assets/sprites/tileset/hazard_spikes_tall.png",
+      "source": {
+        "x": 2450,
+        "y": 210,
+        "w": 133,
+        "h": 113
+      },
+      "w": 133,
+      "h": 113,
+      "anchor": {
+        "x": 67,
+        "y": 113
+      },
+      "hitbox": {
+        "x": 11,
+        "y": 28,
+        "w": 112,
+        "h": 85
+      }
+    },
+    "hazard_lava_block": {
+      "name": "hazard_lava_block",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "hazards",
+      "role": "Bubbling lava block",
+      "file": "assets/sprites/tileset/hazard_lava_block.png",
+      "source": {
+        "x": 2278,
+        "y": 380,
+        "w": 148,
+        "h": 122
+      },
+      "w": 148,
+      "h": 122,
+      "anchor": {
+        "x": 74,
+        "y": 122
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 148,
+        "h": 122
+      }
+    },
+    "hazard_caution_block": {
+      "name": "hazard_caution_block",
+      "sheet": "tileset",
+      "row": 1,
+      "group": "hazards",
+      "role": "Caution hazard block",
+      "file": "assets/sprites/tileset/hazard_caution_block.png",
+      "source": {
+        "x": 2450,
+        "y": 368,
+        "w": 134,
+        "h": 135
+      },
+      "w": 134,
+      "h": 135,
+      "anchor": {
+        "x": 67,
+        "y": 135
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 134,
+        "h": 135
+      }
+    },
+    "block_question_0": {
+      "name": "block_question_0",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "blocks",
+      "role": "? Block bright frame 1",
+      "file": "assets/sprites/tileset/block_question_0.png",
+      "source": {
+        "x": 135,
+        "y": 712,
+        "w": 120,
+        "h": 120
+      },
+      "w": 120,
+      "h": 120,
+      "anchor": {
+        "x": 60,
+        "y": 120
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 120,
+        "h": 120
+      }
+    },
+    "block_question_1": {
+      "name": "block_question_1",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "blocks",
+      "role": "? Block bright frame 2",
+      "file": "assets/sprites/tileset/block_question_1.png",
+      "source": {
+        "x": 272,
+        "y": 712,
+        "w": 120,
+        "h": 120
+      },
+      "w": 120,
+      "h": 120,
+      "anchor": {
+        "x": 60,
+        "y": 120
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 120,
+        "h": 120
+      }
+    },
+    "block_question_dark": {
+      "name": "block_question_dark",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "blocks",
+      "role": "? Block darker brown",
+      "file": "assets/sprites/tileset/block_question_dark.png",
+      "source": {
+        "x": 408,
+        "y": 712,
+        "w": 120,
+        "h": 120
+      },
+      "w": 120,
+      "h": 120,
+      "anchor": {
+        "x": 60,
+        "y": 120
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 120,
+        "h": 120
+      }
+    },
+    "block_empty": {
+      "name": "block_empty",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "blocks",
+      "role": "Empty / depleted block",
+      "file": "assets/sprites/tileset/block_empty.png",
+      "source": {
+        "x": 544,
+        "y": 712,
+        "w": 120,
+        "h": 120
+      },
+      "w": 120,
+      "h": 120,
+      "anchor": {
+        "x": 60,
+        "y": 120
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 120,
+        "h": 120
+      }
+    },
+    "block_brick": {
+      "name": "block_brick",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "blocks",
+      "role": "Breakable brick block",
+      "file": "assets/sprites/tileset/block_brick.png",
+      "source": {
+        "x": 748,
+        "y": 712,
+        "w": 119,
+        "h": 120
+      },
+      "w": 119,
+      "h": 120,
+      "anchor": {
+        "x": 60,
+        "y": 120
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 119,
+        "h": 120
+      }
+    },
+    "vfx_brick_debris": {
+      "name": "vfx_brick_debris",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "blocks",
+      "role": "Shattered debris burst",
+      "file": "assets/sprites/tileset/vfx_brick_debris.png",
+      "source": {
+        "x": 886,
+        "y": 706,
+        "w": 129,
+        "h": 128
+      },
+      "w": 129,
+      "h": 128,
+      "anchor": {
+        "x": 65,
+        "y": 128
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 129,
+        "h": 128
+      }
+    },
+    "coin_spin_0": {
+      "name": "coin_spin_0",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "coins",
+      "role": "Gold coin spin 1",
+      "file": "assets/sprites/tileset/coin_spin_0.png",
+      "source": {
+        "x": 1104,
+        "y": 723,
+        "w": 77,
+        "h": 99
+      },
+      "w": 77,
+      "h": 99,
+      "anchor": {
+        "x": 39,
+        "y": 99
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 77,
+        "h": 99
+      }
+    },
+    "coin_spin_1": {
+      "name": "coin_spin_1",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "coins",
+      "role": "Gold coin spin 2",
+      "file": "assets/sprites/tileset/coin_spin_1.png",
+      "source": {
+        "x": 1208,
+        "y": 723,
+        "w": 62,
+        "h": 99
+      },
+      "w": 62,
+      "h": 99,
+      "anchor": {
+        "x": 31,
+        "y": 99
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 62,
+        "h": 99
+      }
+    },
+    "coin_spin_2": {
+      "name": "coin_spin_2",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "coins",
+      "role": "Gold coin spin 3",
+      "file": "assets/sprites/tileset/coin_spin_2.png",
+      "source": {
+        "x": 1298,
+        "y": 723,
+        "w": 62,
+        "h": 99
+      },
+      "w": 62,
+      "h": 99,
+      "anchor": {
+        "x": 31,
+        "y": 99
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 62,
+        "h": 99
+      }
+    },
+    "coin_spin_3": {
+      "name": "coin_spin_3",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "coins",
+      "role": "Gold coin spin 4",
+      "file": "assets/sprites/tileset/coin_spin_3.png",
+      "source": {
+        "x": 1386,
+        "y": 723,
+        "w": 78,
+        "h": 99
+      },
+      "w": 78,
+      "h": 99,
+      "anchor": {
+        "x": 39,
+        "y": 99
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 99
+      }
+    },
+    "powerup_dumbbell": {
+      "name": "powerup_dumbbell",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "powerups",
+      "role": "Dumbbell (Fireball Punch)",
+      "file": "assets/sprites/tileset/powerup_dumbbell.png",
+      "source": {
+        "x": 1518,
+        "y": 724,
+        "w": 97,
+        "h": 98
+      },
+      "w": 97,
+      "h": 98,
+      "anchor": {
+        "x": 49,
+        "y": 98
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 97,
+        "h": 98
+      }
+    },
+    "powerup_heart": {
+      "name": "powerup_heart",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "powerups",
+      "role": "Red Heart (+1 HP)",
+      "file": "assets/sprites/tileset/powerup_heart.png",
+      "source": {
+        "x": 1636,
+        "y": 733,
+        "w": 93,
+        "h": 85
+      },
+      "w": 93,
+      "h": 85,
+      "anchor": {
+        "x": 47,
+        "y": 85
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 93,
+        "h": 85
+      }
+    },
+    "powerup_star": {
+      "name": "powerup_star",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "powerups",
+      "role": "Yellow Star (Invincibility)",
+      "file": "assets/sprites/tileset/powerup_star.png",
+      "source": {
+        "x": 1750,
+        "y": 722,
+        "w": 99,
+        "h": 100
+      },
+      "w": 99,
+      "h": 100,
+      "anchor": {
+        "x": 50,
+        "y": 100
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 99,
+        "h": 100
+      }
+    },
+    "checkpoint_flag_0": {
+      "name": "checkpoint_flag_0",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "goals",
+      "role": "Checkpoint flag 1",
+      "file": "assets/sprites/tileset/checkpoint_flag_0.png",
+      "source": {
+        "x": 1948,
+        "y": 664,
+        "w": 103,
+        "h": 168
+      },
+      "w": 103,
+      "h": 168,
+      "anchor": {
+        "x": 52,
+        "y": 168
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 103,
+        "h": 168
+      }
+    },
+    "checkpoint_flag_1": {
+      "name": "checkpoint_flag_1",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "goals",
+      "role": "Checkpoint flag 2",
+      "file": "assets/sprites/tileset/checkpoint_flag_1.png",
+      "source": {
+        "x": 2073,
+        "y": 664,
+        "w": 119,
+        "h": 168
+      },
+      "w": 119,
+      "h": 168,
+      "anchor": {
+        "x": 60,
+        "y": 168
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 119,
+        "h": 168
+      }
+    },
+    "goal_flag": {
+      "name": "goal_flag",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "goals",
+      "role": "Goal pole flag",
+      "file": "assets/sprites/tileset/goal_flag.png",
+      "source": {
+        "x": 2279,
+        "y": 664,
+        "w": 104,
+        "h": 168
+      },
+      "w": 104,
+      "h": 168,
+      "anchor": {
+        "x": 52,
+        "y": 168
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 104,
+        "h": 168
+      }
+    },
+    "goal_finish_arch": {
+      "name": "goal_finish_arch",
+      "sheet": "tileset",
+      "row": 2,
+      "group": "goals",
+      "role": "FINISH archway banner",
+      "file": "assets/sprites/tileset/goal_finish_arch.png",
+      "source": {
+        "x": 2406,
+        "y": 669,
+        "w": 184,
+        "h": 163
+      },
+      "w": 184,
+      "h": 163,
+      "anchor": {
+        "x": 92,
+        "y": 163
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 163
+      }
+    },
+    "enemy_robot_walk_0": {
+      "name": "enemy_robot_walk_0",
+      "sheet": "tileset",
+      "row": 3,
+      "group": "enemy_robot",
+      "role": "Mini-Robot walk 1",
+      "file": "assets/sprites/tileset/enemy_robot_walk_0.png",
+      "source": {
+        "x": 135,
+        "y": 1032,
+        "w": 130,
+        "h": 134
+      },
+      "w": 130,
+      "h": 134,
+      "anchor": {
+        "x": 65,
+        "y": 134
+      },
+      "hitbox": {
+        "x": 16,
+        "y": 16,
+        "w": 99,
+        "h": 113
+      }
+    },
+    "enemy_robot_walk_1": {
+      "name": "enemy_robot_walk_1",
+      "sheet": "tileset",
+      "row": 3,
+      "group": "enemy_robot",
+      "role": "Mini-Robot walk 2",
+      "file": "assets/sprites/tileset/enemy_robot_walk_1.png",
+      "source": {
+        "x": 296,
+        "y": 1030,
+        "w": 118,
+        "h": 136
+      },
+      "w": 118,
+      "h": 136,
+      "anchor": {
+        "x": 59,
+        "y": 136
+      },
+      "hitbox": {
+        "x": 14,
+        "y": 16,
+        "w": 90,
+        "h": 114
+      }
+    },
+    "enemy_robot_walk_2": {
+      "name": "enemy_robot_walk_2",
+      "sheet": "tileset",
+      "row": 3,
+      "group": "enemy_robot",
+      "role": "Mini-Robot walk 3",
+      "file": "assets/sprites/tileset/enemy_robot_walk_2.png",
+      "source": {
+        "x": 445,
+        "y": 1034,
+        "w": 138,
+        "h": 131
+      },
+      "w": 138,
+      "h": 131,
+      "anchor": {
+        "x": 69,
+        "y": 131
+      },
+      "hitbox": {
+        "x": 17,
+        "y": 16,
+        "w": 105,
+        "h": 110
+      }
+    },
+    "enemy_robot_squashed": {
+      "name": "enemy_robot_squashed",
+      "sheet": "tileset",
+      "row": 3,
+      "group": "enemy_robot",
+      "role": "Mini-Robot squashed",
+      "file": "assets/sprites/tileset/enemy_robot_squashed.png",
+      "source": {
+        "x": 611,
+        "y": 1096,
+        "w": 152,
+        "h": 70
+      },
+      "w": 152,
+      "h": 70,
+      "anchor": {
+        "x": 76,
+        "y": 70
+      },
+      "hitbox": {
+        "x": 18,
+        "y": 8,
+        "w": 116,
+        "h": 59
+      }
+    },
+    "enemy_bee_fly_0": {
+      "name": "enemy_bee_fly_0",
+      "sheet": "tileset",
+      "row": 3,
+      "group": "enemy_bee",
+      "role": "Bee fly 1",
+      "file": "assets/sprites/tileset/enemy_bee_fly_0.png",
+      "source": {
+        "x": 933,
+        "y": 1039,
+        "w": 134,
+        "h": 114
+      },
+      "w": 134,
+      "h": 114,
+      "anchor": {
+        "x": 67,
+        "y": 114
+      },
+      "hitbox": {
+        "x": 16,
+        "y": 14,
+        "w": 102,
+        "h": 96
+      }
+    },
+    "enemy_bee_fly_1": {
+      "name": "enemy_bee_fly_1",
+      "sheet": "tileset",
+      "row": 3,
+      "group": "enemy_bee",
+      "role": "Bee fly 2",
+      "file": "assets/sprites/tileset/enemy_bee_fly_1.png",
+      "source": {
+        "x": 1101,
+        "y": 1031,
+        "w": 140,
+        "h": 119
+      },
+      "w": 140,
+      "h": 119,
+      "anchor": {
+        "x": 70,
+        "y": 119
+      },
+      "hitbox": {
+        "x": 17,
+        "y": 14,
+        "w": 106,
+        "h": 100
+      }
+    },
+    "enemy_bee_fly_2": {
+      "name": "enemy_bee_fly_2",
+      "sheet": "tileset",
+      "row": 3,
+      "group": "enemy_bee",
+      "role": "Bee fly 3",
+      "file": "assets/sprites/tileset/enemy_bee_fly_2.png",
+      "source": {
+        "x": 1272,
+        "y": 1043,
+        "w": 143,
+        "h": 106
+      },
+      "w": 143,
+      "h": 106,
+      "anchor": {
+        "x": 72,
+        "y": 106
+      },
+      "hitbox": {
+        "x": 17,
+        "y": 13,
+        "w": 109,
+        "h": 89
+      }
+    },
+    "enemy_bee_sleep": {
+      "name": "enemy_bee_sleep",
+      "sheet": "tileset",
+      "row": 3,
+      "group": "enemy_bee",
+      "role": "Bee sleeping / KO (Z)",
+      "file": "assets/sprites/tileset/enemy_bee_sleep.png",
+      "source": {
+        "x": 1440,
+        "y": 1053,
+        "w": 182,
+        "h": 113
+      },
+      "w": 182,
+      "h": 113,
+      "anchor": {
+        "x": 91,
+        "y": 113
+      },
+      "hitbox": {
+        "x": 22,
+        "y": 14,
+        "w": 138,
+        "h": 95
+      }
+    },
+    "enemy_hedgehog_walk": {
+      "name": "enemy_hedgehog_walk",
+      "sheet": "tileset",
+      "row": 3,
+      "group": "enemy_hedgehog",
+      "role": "Hedgehog walk",
+      "file": "assets/sprites/tileset/enemy_hedgehog_walk.png",
+      "source": {
+        "x": 1783,
+        "y": 1040,
+        "w": 165,
+        "h": 125
+      },
+      "w": 165,
+      "h": 125,
+      "anchor": {
+        "x": 83,
+        "y": 125
+      },
+      "hitbox": {
+        "x": 20,
+        "y": 15,
+        "w": 125,
+        "h": 105
+      }
+    },
+    "enemy_hedgehog_ball": {
+      "name": "enemy_hedgehog_ball",
+      "sheet": "tileset",
+      "row": 3,
+      "group": "enemy_hedgehog",
+      "role": "Hedgehog spike-ball",
+      "file": "assets/sprites/tileset/enemy_hedgehog_ball.png",
+      "source": {
+        "x": 1995,
+        "y": 1030,
+        "w": 140,
+        "h": 136
+      },
+      "w": 140,
+      "h": 136,
+      "anchor": {
+        "x": 70,
+        "y": 136
+      },
+      "hitbox": {
+        "x": 17,
+        "y": 16,
+        "w": 106,
+        "h": 114
+      }
+    },
+    "boss_mecha_bulldog": {
+      "name": "boss_mecha_bulldog",
+      "sheet": "tileset",
+      "row": 3,
+      "group": "boss",
+      "role": "Mecha-Bulldog mini-boss",
+      "file": "assets/sprites/tileset/boss_mecha_bulldog.png",
+      "source": {
+        "x": 2315,
+        "y": 977,
+        "w": 246,
+        "h": 189
+      },
+      "w": 246,
+      "h": 189,
+      "anchor": {
+        "x": 123,
+        "y": 189
+      },
+      "hitbox": {
+        "x": 30,
+        "y": 23,
+        "w": 187,
+        "h": 159
+      }
+    },
+    "prop_bush": {
+      "name": "prop_bush",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "scenery",
+      "role": "Green bush",
+      "file": "assets/sprites/tileset/prop_bush.png",
+      "source": {
+        "x": 134,
+        "y": 1377,
+        "w": 140,
+        "h": 83
+      },
+      "w": 140,
+      "h": 83,
+      "anchor": {
+        "x": 70,
+        "y": 83
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 83
+      }
+    },
+    "prop_flower": {
+      "name": "prop_flower",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "scenery",
+      "role": "Flower",
+      "file": "assets/sprites/tileset/prop_flower.png",
+      "source": {
+        "x": 315,
+        "y": 1377,
+        "w": 64,
+        "h": 83
+      },
+      "w": 64,
+      "h": 83,
+      "anchor": {
+        "x": 32,
+        "y": 83
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 83
+      }
+    },
+    "prop_mushrooms_small": {
+      "name": "prop_mushrooms_small",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "scenery",
+      "role": "Small brown mushrooms",
+      "file": "assets/sprites/tileset/prop_mushrooms_small.png",
+      "source": {
+        "x": 436,
+        "y": 1394,
+        "w": 97,
+        "h": 66
+      },
+      "w": 97,
+      "h": 66,
+      "anchor": {
+        "x": 49,
+        "y": 66
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 97,
+        "h": 66
+      }
+    },
+    "prop_mushroom_red": {
+      "name": "prop_mushroom_red",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "scenery",
+      "role": "Red-capped mushroom",
+      "file": "assets/sprites/tileset/prop_mushroom_red.png",
+      "source": {
+        "x": 571,
+        "y": 1377,
+        "w": 83,
+        "h": 83
+      },
+      "w": 83,
+      "h": 83,
+      "anchor": {
+        "x": 42,
+        "y": 83
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 83,
+        "h": 83
+      }
+    },
+    "prop_cloud_large": {
+      "name": "prop_cloud_large",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "scenery",
+      "role": "Cloud (large)",
+      "file": "assets/sprites/tileset/prop_cloud_large.png",
+      "source": {
+        "x": 728,
+        "y": 1366,
+        "w": 240,
+        "h": 93
+      },
+      "w": 240,
+      "h": 93,
+      "anchor": {
+        "x": 120,
+        "y": 93
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 93
+      }
+    },
+    "prop_cloud_small": {
+      "name": "prop_cloud_small",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "scenery",
+      "role": "Cloud (small)",
+      "file": "assets/sprites/tileset/prop_cloud_small.png",
+      "source": {
+        "x": 971,
+        "y": 1351,
+        "w": 159,
+        "h": 62
+      },
+      "w": 159,
+      "h": 62,
+      "anchor": {
+        "x": 80,
+        "y": 62
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 159,
+        "h": 62
+      }
+    },
+    "vfx_dust_puff": {
+      "name": "vfx_dust_puff",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "vfx",
+      "role": "Dust puff",
+      "file": "assets/sprites/tileset/vfx_dust_puff.png",
+      "source": {
+        "x": 1221,
+        "y": 1353,
+        "w": 116,
+        "h": 99
+      },
+      "w": 116,
+      "h": 99,
+      "anchor": {
+        "x": 58,
+        "y": 99
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 116,
+        "h": 99
+      }
+    },
+    "vfx_impact_burst": {
+      "name": "vfx_impact_burst",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "vfx",
+      "role": "Impact burst",
+      "file": "assets/sprites/tileset/vfx_impact_burst.png",
+      "source": {
+        "x": 1377,
+        "y": 1350,
+        "w": 105,
+        "h": 102
+      },
+      "w": 105,
+      "h": 102,
+      "anchor": {
+        "x": 53,
+        "y": 102
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 105,
+        "h": 102
+      }
+    },
+    "vfx_coin_sparkle": {
+      "name": "vfx_coin_sparkle",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "vfx",
+      "role": "Coin sparkle VFX",
+      "file": "assets/sprites/tileset/vfx_coin_sparkle.png",
+      "source": {
+        "x": 1510,
+        "y": 1334,
+        "w": 118,
+        "h": 122
+      },
+      "w": 118,
+      "h": 122,
+      "anchor": {
+        "x": 59,
+        "y": 122
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 118,
+        "h": 122
+      }
+    },
+    "vfx_fireball_streak": {
+      "name": "vfx_fireball_streak",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "vfx",
+      "role": "Fireball streak VFX",
+      "file": "assets/sprites/tileset/vfx_fireball_streak.png",
+      "source": {
+        "x": 1625,
+        "y": 1368,
+        "w": 126,
+        "h": 69
+      },
+      "w": 126,
+      "h": 69,
+      "anchor": {
+        "x": 63,
+        "y": 69
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 126,
+        "h": 69
+      }
+    },
+    "vfx_flame_explosion": {
+      "name": "vfx_flame_explosion",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "vfx",
+      "role": "Flame / explosion VFX",
+      "file": "assets/sprites/tileset/vfx_flame_explosion.png",
+      "source": {
+        "x": 1788,
+        "y": 1333,
+        "w": 105,
+        "h": 122
+      },
+      "w": 105,
+      "h": 122,
+      "anchor": {
+        "x": 53,
+        "y": 122
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 105,
+        "h": 122
+      }
+    },
+    "hud_heart_full_0": {
+      "name": "hud_heart_full_0",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "hud",
+      "role": "HUD Heart full 1",
+      "file": "assets/sprites/tileset/hud_heart_full_0.png",
+      "source": {
+        "x": 1997,
+        "y": 1338,
+        "w": 55,
+        "h": 51
+      },
+      "w": 55,
+      "h": 51,
+      "anchor": {
+        "x": 28,
+        "y": 51
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 55,
+        "h": 51
+      }
+    },
+    "hud_heart_full_1": {
+      "name": "hud_heart_full_1",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "hud",
+      "role": "HUD Heart full 2",
+      "file": "assets/sprites/tileset/hud_heart_full_1.png",
+      "source": {
+        "x": 2058,
+        "y": 1338,
+        "w": 56,
+        "h": 51
+      },
+      "w": 56,
+      "h": 51,
+      "anchor": {
+        "x": 28,
+        "y": 51
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 51
+      }
+    },
+    "hud_heart_half": {
+      "name": "hud_heart_half",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "hud",
+      "role": "HUD Heart half",
+      "file": "assets/sprites/tileset/hud_heart_half.png",
+      "source": {
+        "x": 2119,
+        "y": 1338,
+        "w": 56,
+        "h": 51
+      },
+      "w": 56,
+      "h": 51,
+      "anchor": {
+        "x": 28,
+        "y": 51
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 51
+      }
+    },
+    "hud_coin": {
+      "name": "hud_coin",
+      "sheet": "tileset",
+      "row": 4,
+      "group": "hud",
+      "role": "HUD Coin icon",
+      "file": "assets/sprites/tileset/hud_coin.png",
+      "source": {
+        "x": 1999,
+        "y": 1401,
+        "w": 52,
+        "h": 58
+      },
+      "w": 52,
+      "h": 58,
+      "anchor": {
+        "x": 26,
+        "y": 58
+      },
+      "hitbox": {
+        "x": 0,
+        "y": 0,
+        "w": 52,
+        "h": 58
+      }
+    }
+  }
+}

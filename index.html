@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom Mario Platformer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="title-group">
+        <h1>Custom Mario Platformer</h1>
+        <p id="status">Loading sprites &amp; stage...</p>
+      </div>
+      <div class="controls">
+        <button id="btn-contact" type="button">Contact Sheet [V]</button>
+        <button id="btn-hitbox" type="button">Hitboxes: OFF [H]</button>
+        <button id="btn-mute" type="button">Sound: ON [M]</button>
+        <button id="btn-restart" type="button">Restart [R]</button>
+        <a class="btn" href="./debug_sprites_preview.png" target="_blank" rel="noopener">Preview PNG</a>
+      </div>
+    </header>
+    <main>
+      <canvas id="stage" width="1280" height="620" tabindex="0"></canvas>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

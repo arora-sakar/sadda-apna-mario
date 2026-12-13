@@ -1,0 +1,10 @@
+{
+  "name": "custom-mario",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "slice": "node scripts/slice_sprites.mjs",
+    "dev": "node scripts/dev_server.mjs"
+  }
+}
