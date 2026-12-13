@@ -14,9 +14,10 @@ export function aabbOverlap(a, b) {
 // Player
 // ---------------------------------------------------------------------------
 export class Player {
-  constructor(x, y) {
+  constructor(x, y, characterId = 'sakar') {
     this.spawnX = x;
     this.spawnY = y;
+    this.characterId = characterId;
     this.resetAt(x, y, true);
   }
 
@@ -129,7 +130,8 @@ export class Player {
       return;
     }
 
-    const spriteName = this.getSpriteName();
+    const poseName = this.getSpriteName();
+    const spriteName = atlas.getCharacterSprite(this.characterId, poseName);
     const scale = 0.34;
     const footX = this.x + this.w / 2 - camX;
     const footY = this.y + this.h - camY + 2;

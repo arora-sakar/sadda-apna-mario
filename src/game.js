@@ -16,24 +16,166 @@ import {
 import { VFXManager } from './vfx.js';
 import { SoundFX } from './audio.js';
 
+const STORAGE_CHAR_KEY = 'custom_mario_selected_character';
+
 export class Game {
-  constructor(atlas, canvas) {
+  constructor(atlas, canvas, opts = {}) {
     this.atlas = atlas;
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.vfx = new VFXManager();
     this.sfx = new SoundFX();
 
+    this.onCharacterChange = opts.onCharacterChange || null;
+    this.onModeChange = opts.onModeChange || null;
+
     this.showHitboxes = false;
     this.keys = new Set();
     this.prevKeys = new Set();
 
-    this.restart();
+    const saved = this._loadSavedCharacter();
+    this.selectedCharacterId =
+      atlas.characters.some((c) => c.id === saved) ? saved : atlas.defaultCharacter;
+    this.hoveredSelectCharId = null;
+    this.hoveredStartBtn = false;
+    this.hoveredFreshBtn = false;
+    this._selectCardRects = [];
+    this._startBtnRect = null;
+    this._freshBtnRect = null;
+    this.hasStarted = false;
+
+    this.restart({ openSelect: opts.startInSelect ?? true });
   }
 
-  restart() {
+  _loadSavedCharacter() {
+    try {
+      return globalThis.localStorage?.getItem(STORAGE_CHAR_KEY) || null;
+    } catch {
+      return null;
+    }
+  }
+
+  _saveSelectedCharacter(charId) {
+    try {
+      globalThis.localStorage?.setItem(STORAGE_CHAR_KEY, charId);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+
+  getSelectedCharacter() {
+    return this.atlas.getCharacter(this.selectedCharacterId);
+  }
+
+  setCharacter(charId, { announce = false } = {}) {
+    const ch = this.atlas.characters.find((c) => c.id === charId);
+    if (!ch) return;
+    const changed = this.selectedCharacterId !== ch.id;
+    this.selectedCharacterId = ch.id;
+    this._saveSelectedCharacter(ch.id);
+
+    if (this.player) {
+      this.player.characterId = ch.id;
+      if (announce && changed && this.mode === 'playing') {
+        this.sfx.powerup();
+        this.vfx.spawnCoinSparkle(this.player.x + this.player.w / 2, this.player.y + this.player.h * 0.45);
+        this.vfx.spawnPopup(`HERO: ${ch.name.toUpperCase()}!`, this.player.x + this.player.w / 2, this.player.y - 14, '#fde047');
+      }
+    }
+    if (this.onCharacterChange) this.onCharacterChange(ch);
+  }
+
+  openCharacterSelect() {
+    this.keys.clear();
+    this.mode = 'select';
+    if (this.onModeChange) this.onModeChange(this.mode);
+  }
+
+  confirmCharacterSelection(forceFresh = false) {
+    this.sfx.unlock();
+    this.sfx.checkpoint();
+    if (forceFresh || !this.hasStarted || this.mode === 'gameover' || this.mode === 'victory') {
+      this.restart({ openSelect: false });
+    } else {
+      this.player.characterId = this.selectedCharacterId;
+      this.mode = 'playing';
+      const ch = this.getSelectedCharacter();
+      this.vfx.spawnCoinSparkle(this.player.x + this.player.w / 2, this.player.y + this.player.h * 0.45);
+      this.vfx.spawnPopup(`GO ${ch.name.toUpperCase()}!`, this.player.x + this.player.w / 2, this.player.y - 14, '#fde047');
+      if (this.onModeChange) this.onModeChange(this.mode);
+    }
+  }
+
+  handleSelectMouseMove(x, y) {
+    if (this.mode !== 'select') return false;
+    this.hoveredSelectCharId = null;
+    for (const r of this._selectCardRects) {
+      if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
+        this.hoveredSelectCharId = r.id;
+        break;
+      }
+    }
+    this.hoveredStartBtn = Boolean(
+      this._startBtnRect &&
+        x >= this._startBtnRect.x &&
+        x <= this._startBtnRect.x + this._startBtnRect.w &&
+        y >= this._startBtnRect.y &&
+        y <= this._startBtnRect.y + this._startBtnRect.h
+    );
+    this.hoveredFreshBtn = Boolean(
+      this._freshBtnRect &&
+        x >= this._freshBtnRect.x &&
+        x <= this._freshBtnRect.x + this._freshBtnRect.w &&
+        y >= this._freshBtnRect.y &&
+        y <= this._freshBtnRect.y + this._freshBtnRect.h
+    );
+    return Boolean(this.hoveredSelectCharId || this.hoveredStartBtn || this.hoveredFreshBtn);
+  }
+
+  handleSelectClick(x, y) {
+    if (this.mode !== 'select') return false;
+    this.sfx.unlock();
+
+    for (const r of this._selectCardRects) {
+      if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
+        if (this.selectedCharacterId === r.id) {
+          this.confirmCharacterSelection(false);
+        } else {
+          this.setCharacter(r.id);
+          this.sfx.coin();
+        }
+        return true;
+      }
+    }
+
+    if (
+      this._startBtnRect &&
+      x >= this._startBtnRect.x &&
+      x <= this._startBtnRect.x + this._startBtnRect.w &&
+      y >= this._startBtnRect.y &&
+      y <= this._startBtnRect.y + this._startBtnRect.h
+    ) {
+      this.confirmCharacterSelection(false);
+      return true;
+    }
+
+    if (
+      this._freshBtnRect &&
+      x >= this._freshBtnRect.x &&
+      x <= this._freshBtnRect.x + this._freshBtnRect.w &&
+      y >= this._freshBtnRect.y &&
+      y <= this._freshBtnRect.y + this._freshBtnRect.h
+    ) {
+      this.confirmCharacterSelection(true);
+      return true;
+    }
+
+    return false;
+  }
+
+  restart({ openSelect = false } = {}) {
     this.level = createLevelData();
-    this.player = new Player(this.level.spawn.x, this.level.spawn.y);
+    this.player = new Player(this.level.spawn.x, this.level.spawn.y, this.selectedCharacterId);
     this.enemies = [];
     this.boss = null;
 
@@ -58,9 +200,11 @@ export class Game {
     this.camX = 0;
     this.camY = 0;
     this.checkpointPos = { x: this.level.spawn.x, y: this.level.spawn.y };
-    this.mode = 'playing'; // 'playing' | 'victory' | 'gameover'
+    this.mode = openSelect ? 'select' : 'playing'; // 'select' | 'playing' | 'victory' | 'gameover'
+    if (!openSelect) this.hasStarted = true;
     this.victoryTimer = 0;
     this.introHintTimer = 7.0;
+    if (this.onModeChange) this.onModeChange(this.mode);
   }
 
   isDown(...codes) {
@@ -200,9 +344,36 @@ export class Game {
     this.elapsed += dt;
     if (this.introHintTimer > 0) this.introHintTimer = Math.max(0, this.introHintTimer - dt);
 
+    if (this.mode === 'select') {
+      const chars = this.atlas.characters;
+      if (chars.length > 0) {
+        const curIdx = Math.max(0, chars.findIndex((c) => c.id === this.selectedCharacterId));
+        if (this.justPressed('ArrowRight', 'KeyD')) {
+          this.setCharacter(chars[(curIdx + 1) % chars.length].id);
+          this.sfx.coin();
+        } else if (this.justPressed('ArrowLeft', 'KeyA')) {
+          this.setCharacter(chars[(curIdx - 1 + chars.length) % chars.length].id);
+          this.sfx.coin();
+        }
+        for (let i = 0; i < Math.min(9, chars.length); i++) {
+          if (this.justPressed(`Digit${i + 1}`)) {
+            this.setCharacter(chars[i].id);
+            this.sfx.coin();
+          }
+        }
+        if (this.justPressed('Enter', 'Space')) {
+          this.confirmCharacterSelection(false);
+        } else if (this.justPressed('Escape') && this.hasStarted) {
+          this.confirmCharacterSelection(false);
+        }
+      }
+      this.prevKeys = new Set(this.keys);
+      return;
+    }
+
     // Quick restart key
     if (this.justPressed('KeyR')) {
-      this.restart();
+      this.restart({ openSelect: false });
       this.prevKeys = new Set(this.keys);
       return;
     }
@@ -210,7 +381,7 @@ export class Game {
     if (this.mode === 'gameover') {
       this.vfx.update(dt);
       if (this.justPressed('Space', 'Enter')) {
-        this.restart();
+        this.restart({ openSelect: false });
       }
       this.prevKeys = new Set(this.keys);
       return;
@@ -228,7 +399,7 @@ export class Game {
         this.vfx.spawnCoinSparkle(fxX + 20, fxY + 12);
       }
       if (this.victoryTimer > 1.2 && this.justPressed('Space', 'Enter')) {
-        this.restart();
+        this.restart({ openSelect: false });
       }
       this.prevKeys = new Set(this.keys);
       return;
@@ -364,7 +535,7 @@ export class Game {
         const spawnX = p.facing === 1 ? p.x + p.w + 14 : p.x - 14;
         const spawnY = p.y + p.h * 0.42;
         this.fireballs.push(new FireballProjectile(spawnX, spawnY, p.facing));
-        this.vfx.spawnSprite('char_fireball_blast', spawnX, spawnY, {
+        this.vfx.spawnSprite(this.atlas.getCharacterSprite(p.characterId, 'char_fireball_blast'), spawnX, spawnY, {
           scaleStart: 0.34,
           scaleEnd: 0.22,
           life: 0.14,
@@ -1035,9 +1206,13 @@ export class Game {
     }
 
     // 12. HUD & Overlays
-    this._renderHUD(ctx, W, H);
-    if (this.mode === 'victory') this._renderEndOverlay(ctx, W, H, true);
-    else if (this.mode === 'gameover') this._renderEndOverlay(ctx, W, H, false);
+    if (this.mode === 'select') {
+      this._renderCharacterSelect(ctx, W, H);
+    } else {
+      this._renderHUD(ctx, W, H);
+      if (this.mode === 'victory') this._renderEndOverlay(ctx, W, H, true);
+      else if (this.mode === 'gameover') this._renderEndOverlay(ctx, W, H, false);
+    }
 
     ctx.restore();
   }
@@ -1099,18 +1274,55 @@ export class Game {
   _renderHUD(ctx, W, H) {
     const atlas = this.atlas;
     const p = this.player;
+    const hero = this.getSelectedCharacter();
 
-    // Top-left HUD bar (Hearts, Coins, Score, Power-Ups)
-    ctx.fillStyle = 'rgba(11, 17, 32, 0.78)';
-    ctx.fillRect(14, 14, 430, 48);
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.32)';
-    ctx.strokeRect(14.5, 14.5, 429, 47);
+    // Top-left HUD bar (Character Portrait + Name, Hearts, Coins, Score, Power-Ups)
+    const hudW = 556;
+    const hudH = 54;
+    ctx.fillStyle = 'rgba(11, 17, 32, 0.82)';
+    ctx.fillRect(14, 14, hudW, hudH);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.36)';
+    ctx.strokeRect(14.5, 14.5, hudW - 1, hudH - 1);
+
+    // Character Mini Portrait Box
+    const portX = 22;
+    const portY = 20;
+    const portSize = 42;
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(portX, portY, portSize, portSize);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.strokeRect(portX + 0.5, portY + 0.5, portSize - 1, portSize - 1);
+
+    const portSprite = atlas.getCharacterSprite(
+      p.characterId,
+      this.mode === 'victory' ? 'char_victory' : 'char_idle_0'
+    );
+    const portMeta = atlas.getMeta(portSprite);
+    if (portMeta) {
+      const pScale = Math.min((portSize - 6) / portMeta.w, (portSize - 4) / portMeta.h);
+      atlas.draw(ctx, portSprite, portX + portSize / 2, portY + portSize - 2, {
+        scale: pScale,
+        anchor: 'bottom-center',
+      });
+    }
+
+    // Character Name + Switch Hint
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 13px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText(hero.name.toUpperCase(), 74, 36);
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText('[C] HERO', 74, 52);
+
+    // Divider
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.fillRect(148, 22, 1, 38);
 
     // 3 Hearts (using extracted full & half heart HUD sprites)
     for (let i = 0; i < 3; i++) {
       const heartHp = Math.max(0, Math.min(2, p.hp - i * 2));
-      const hx = 26 + i * 32;
-      const hy = 25;
+      const hx = 160 + i * 31;
+      const hy = 28;
       ctx.save();
       if (heartHp === 2) {
         atlas.draw(ctx, i === 0 ? 'hud_heart_full_0' : 'hud_heart_full_1', hx, hy, { scale: 0.48 });
@@ -1124,63 +1336,63 @@ export class Game {
     }
 
     // Coin icon & count
-    atlas.draw(ctx, 'hud_coin', 136, 24, { scale: 0.48 });
+    atlas.draw(ctx, 'hud_coin', 264, 27, { scale: 0.48 });
     ctx.fillStyle = '#fde047';
     ctx.font = 'bold 17px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillText(`x${String(this.coins).padStart(2, '0')}`, 168, 44);
+    ctx.fillText(`x${String(this.coins).padStart(2, '0')}`, 296, 47);
 
     // Score & Time
     ctx.fillStyle = '#f8fafc';
     ctx.font = 'bold 14px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillText(`SCORE ${String(this.score).padStart(5, '0')}`, 232, 34);
+    ctx.fillText(`SCORE ${String(this.score).padStart(5, '0')}`, 362, 37);
     ctx.fillStyle = '#94a3b8';
     ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillText(`TIME ${Math.floor(this.stageTime)}s`, 232, 51);
+    ctx.fillText(`TIME ${Math.floor(this.stageTime)}s`, 362, 54);
 
     // Active Power-Up Icons
     if (p.hasFireball) {
-      atlas.draw(ctx, 'powerup_dumbbell', 376, 38, { scale: 0.34, anchor: 'center' });
+      atlas.draw(ctx, 'powerup_dumbbell', 504, 41, { scale: 0.34, anchor: 'center' });
     }
     if (p.starTimer > 0) {
-      atlas.draw(ctx, 'powerup_star', 416, 38, { scale: 0.34, anchor: 'center' });
+      atlas.draw(ctx, 'powerup_star', 542, 41, { scale: 0.34, anchor: 'center' });
       ctx.fillStyle = '#fde047';
       ctx.font = 'bold 11px ui-monospace, monospace';
-      ctx.fillText(`${Math.ceil(p.starTimer)}s`, 428, 52);
+      ctx.fillText(`${Math.ceil(p.starTimer)}s`, 552, 55);
     }
 
     // Top-right progress bar & debug indicator
     const progress = Math.max(0, Math.min(1, p.x / this.level.goal.archX));
-    ctx.fillStyle = 'rgba(11, 17, 32, 0.78)';
-    ctx.fillRect(W - 234, 14, 220, 48);
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.32)';
-    ctx.strokeRect(W - 233.5, 14.5, 219, 47);
+    ctx.fillStyle = 'rgba(11, 17, 32, 0.82)';
+    ctx.fillRect(W - 234, 14, 220, 54);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.36)';
+    ctx.strokeRect(W - 233.5, 14.5, 219, 53);
 
     ctx.fillStyle = '#cbd5e1';
     ctx.font = 'bold 11px ui-monospace, monospace';
-    ctx.fillText('STAGE PROGRESS', W - 220, 31);
+    ctx.fillText('STAGE PROGRESS', W - 220, 34);
     ctx.fillStyle = '#1e293b';
-    ctx.fillRect(W - 220, 38, 192, 10);
+    ctx.fillRect(W - 220, 42, 192, 10);
     ctx.fillStyle = '#38bdf8';
-    ctx.fillRect(W - 220, 38, Math.round(192 * progress), 10);
+    ctx.fillRect(W - 220, 42, Math.round(192 * progress), 10);
 
     // Boss HP Bar when in Zone 5 arena
     if (this.boss && this.boss.active && !this.boss.defeated) {
-      const bw = 360;
-      const bx = Math.round((W - bw) / 2);
+      const bw = 340;
+      const bx = Math.round((W - bw) / 2) + 80;
       const by = 18;
       ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-      ctx.fillRect(bx - 10, by - 6, bw + 20, 42);
+      ctx.fillRect(bx - 10, by - 6, bw + 20, 44);
       ctx.strokeStyle = '#ef4444';
       ctx.lineWidth = 1.5;
-      ctx.strokeRect(bx - 9.5, by - 5.5, bw + 19, 41);
+      ctx.strokeRect(bx - 9.5, by - 5.5, bw + 19, 43);
 
       ctx.fillStyle = '#fca5a5';
       ctx.font = 'bold 12px ui-monospace, monospace';
-      ctx.fillText('MECHA-BULLDOG MINI-BOSS', bx, by + 9);
+      ctx.fillText('MECHA-BULLDOG MINI-BOSS', bx, by + 10);
       ctx.fillStyle = '#1e293b';
-      ctx.fillRect(bx, by + 16, bw, 12);
+      ctx.fillRect(bx, by + 18, bw, 12);
       ctx.fillStyle = '#ef4444';
-      ctx.fillRect(bx, by + 16, Math.round(bw * (this.boss.hp / this.boss.maxHp)), 12);
+      ctx.fillRect(bx, by + 18, Math.round(bw * (this.boss.hp / this.boss.maxHp)), 12);
     }
 
     // Subtle bottom controls banner for first few seconds
@@ -1193,7 +1405,7 @@ export class Game {
       ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textAlign = 'center';
       ctx.fillText(
-        'MOVE: A/D or Arrows  |  JUMP: Space/W/Up  |  CROUCH/CRAWL: S/Down  |  STRIKE / FIREBALL: J/X/Z  |  [V] Sprite Sheet  |  [H] Hitboxes',
+        'MOVE: A/D or Arrows  |  JUMP: Space/W/Up  |  CROUCH/CRAWL: S/Down  |  STRIKE / FIREBALL: J/X/Z  |  [C] Switch Hero  |  [V] Sprites  |  [H] Hitboxes',
         W / 2,
         H - 21
       );
@@ -1201,13 +1413,188 @@ export class Game {
     }
   }
 
-  _renderEndOverlay(ctx, W, H, isVictory) {
+  _renderCharacterSelect(ctx, W, H) {
+    const atlas = this.atlas;
+    const chars = atlas.characters;
+    const selectedHero = this.getSelectedCharacter();
+
     ctx.save();
-    ctx.fillStyle = 'rgba(11, 17, 32, 0.72)';
+    ctx.imageSmoothingEnabled = false;
+
+    // Soft backdrop over live Sunny Meadow stage
+    ctx.fillStyle = 'rgba(9, 14, 26, 0.78)';
     ctx.fillRect(0, 0, W, H);
 
-    const panelW = 480;
-    const panelH = 220;
+    // Main modal panel
+    const panelW = Math.min(1160, W - 60);
+    const panelH = 480;
+    const px = Math.round((W - panelW) / 2);
+    const py = Math.round((H - panelH) / 2);
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.96)';
+    ctx.fillRect(px, py, panelW, panelH);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(px + 1, py + 1, panelW - 2, panelH - 2);
+
+    // Title & subtitle
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 28px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText('SADDA APNA MARIO  —  CHOOSE YOUR HERO', W / 2, py + 52);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '13px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText(
+      'Click a character or use [A/D] / [Left/Right] / [1-5]  |  All heroes share balanced platforming physics',
+      W / 2,
+      py + 78
+    );
+
+    // Character cards row
+    const count = chars.length;
+    const cardGap = 18;
+    const cardW = Math.min(196, Math.floor((panelW - 64 - cardGap * (count - 1)) / Math.max(1, count)));
+    const cardH = 246;
+    const totalRowW = count * cardW + (count - 1) * cardGap;
+    const startX = Math.round((W - totalRowW) / 2);
+    const cardY = py + 104;
+
+    this._selectCardRects = [];
+
+    chars.forEach((ch, idx) => {
+      const cx = startX + idx * (cardW + cardGap);
+      const isSelected = ch.id === this.selectedCharacterId;
+      const isHovered = ch.id === this.hoveredSelectCharId;
+
+      this._selectCardRects.push({ id: ch.id, x: cx, y: cardY, w: cardW, h: cardH });
+
+      // Card container
+      ctx.fillStyle = isSelected ? '#1e2f4d' : isHovered ? '#1a243b' : '#111827';
+      ctx.fillRect(cx, cardY, cardW, cardH);
+      ctx.strokeStyle = isSelected ? '#fde047' : isHovered ? '#38bdf8' : '#334155';
+      ctx.lineWidth = isSelected ? 3 : 1.5;
+      ctx.strokeRect(cx + 1, cardY + 1, cardW - 2, cardH - 2);
+
+      // Selected badge
+      if (isSelected) {
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(cx + 12, cardY + 10, cardW - 24, 20);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText('SELECTED', cx + cardW / 2, cardY + 24);
+      } else {
+        ctx.fillStyle = '#475569';
+        ctx.font = 'bold 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText(`[${idx + 1}]`, cx + cardW / 2, cardY + 24);
+      }
+
+      // Stage podium well inside card
+      const wellX = cx + 14;
+      const wellY = cardY + 38;
+      const wellW = cardW - 28;
+      const wellH = 148;
+      ctx.fillStyle = isSelected ? '#243a5e' : '#182234';
+      ctx.fillRect(wellX, wellY, wellW, wellH);
+
+      // Ground line inside podium
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(wellX + 8, wellY + wellH - 14, wellW - 16, 4);
+
+      // Animated sprite: selected hero runs enthusiastically; unselected heroes breathe in idle!
+      const pose = isSelected
+        ? `char_run_${Math.floor(this.elapsed * 10) % 6}`
+        : `char_idle_${Math.floor(this.elapsed * 5 + idx) % 4}`;
+      const spriteName = atlas.getCharacterSprite(ch.id, pose);
+      const spMeta = atlas.getMeta(spriteName);
+      if (spMeta) {
+        const scale = Math.min((wellW - 20) / spMeta.w, (wellH - 24) / spMeta.h, 0.54);
+        ctx.save();
+        if (isSelected) {
+          ctx.shadowColor = 'rgba(250, 204, 21, 0.55)';
+          ctx.shadowBlur = 12;
+        }
+        atlas.draw(ctx, spriteName, cx + cardW / 2, wellY + wellH - 12, {
+          scale,
+          anchor: 'bottom-center',
+        });
+        ctx.restore();
+      }
+
+      // Character Display Name
+      ctx.fillStyle = isSelected ? '#fde047' : '#f8fafc';
+      ctx.font = 'bold 18px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(ch.name.toUpperCase(), cx + cardW / 2, cardY + 216);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(isSelected ? 'Ready to Run!' : 'Click to Select', cx + cardW / 2, cardY + 234);
+    });
+
+    // Action Buttons at bottom of panel
+    const btnY = py + 384;
+    const btnH = 48;
+    const showFresh = this.hasStarted;
+
+    if (showFresh) {
+      const btn1W = 300;
+      const btn2W = 210;
+      const gap = 16;
+      const b1X = Math.round(W / 2 - (btn1W + btn2W + gap) / 2);
+      const b2X = b1X + btn1W + gap;
+
+      this._startBtnRect = { x: b1X, y: btnY, w: btn1W, h: btnH };
+      this._freshBtnRect = { x: b2X, y: btnY, w: btn2W, h: btnH };
+
+      ctx.fillStyle = this.hoveredStartBtn ? '#0284c7' : '#0369a1';
+      ctx.fillRect(b1X, btnY, btn1W, btnH);
+      ctx.strokeStyle = '#7dd3fc';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(b1X + 1, btnY + 1, btn1W - 2, btnH - 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 15px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(`RESUME AS ${selectedHero.name.toUpperCase()} [ENTER]`, b1X + btn1W / 2, btnY + 30);
+
+      ctx.fillStyle = this.hoveredFreshBtn ? '#334155' : '#1e293b';
+      ctx.fillRect(b2X, btnY, btn2W, btnH);
+      ctx.strokeStyle = '#64748b';
+      ctx.strokeRect(b2X + 1, btnY + 1, btn2W - 2, btnH - 2);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 14px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText('START FRESH', b2X + btn2W / 2, btnY + 30);
+    } else {
+      const btnW = 340;
+      const bX = Math.round((W - btnW) / 2);
+      this._startBtnRect = { x: bX, y: btnY, w: btnW, h: btnH };
+      this._freshBtnRect = null;
+
+      ctx.fillStyle = this.hoveredStartBtn ? '#0284c7' : '#0369a1';
+      ctx.fillRect(bX, btnY, btnW, btnH);
+      ctx.strokeStyle = '#7dd3fc';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bX + 1, btnY + 1, btnW - 2, btnH - 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 16px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(`PLAY AS ${selectedHero.name.toUpperCase()}  [ENTER]`, W / 2, btnY + 30);
+    }
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText('Press [V] anytime to inspect the multi-character sprite contact sheet', W / 2, py + panelH - 18);
+
+    ctx.restore();
+  }
+
+  _renderEndOverlay(ctx, W, H, isVictory) {
+    const hero = this.getSelectedCharacter();
+
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = 'rgba(11, 17, 32, 0.74)';
+    ctx.fillRect(0, 0, W, H);
+
+    const panelW = 560;
+    const panelH = 264;
     const px = Math.round((W - panelW) / 2);
     const py = Math.round((H - panelH) / 2);
 
@@ -1217,26 +1604,46 @@ export class Game {
     ctx.lineWidth = 3;
     ctx.strokeRect(px + 1.5, py + 1.5, panelW - 3, panelH - 3);
 
+    // Draw cheering hero or knockback hero inside the panel!
+    const pose = isVictory ? 'char_victory' : 'char_hurt_1_knockback';
+    const heroSprite = this.atlas.getCharacterSprite(hero.id, pose);
+    const hop = isVictory ? -Math.abs(Math.sin(this.victoryTimer * 7)) * 8 : 0;
+    this.atlas.draw(ctx, heroSprite, px + 78, py + 186 + hop, {
+      scale: 0.44,
+      anchor: 'bottom-center',
+    });
+
+    const textCenterX = px + 332;
     ctx.textAlign = 'center';
     ctx.fillStyle = isVictory ? '#fde047' : '#f87171';
-    ctx.font = 'bold 30px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillText(isVictory ? 'STAGE CLEAR!' : 'GAME OVER', W / 2, py + 58);
+    ctx.font = 'bold 26px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText(
+      isVictory ? `${hero.name.toUpperCase()} CLEARED IT!` : 'GAME OVER',
+      textCenterX,
+      py + 64
+    );
 
     ctx.fillStyle = '#f8fafc';
-    ctx.font = 'bold 16px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillText(`SCORE: ${this.score}   |   COINS: ${this.coins}   |   TIME: ${Math.floor(this.stageTime)}s`, W / 2, py + 112);
+    ctx.font = 'bold 15px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText(
+      `SCORE: ${this.score}  |  COINS: ${this.coins}  |  TIME: ${Math.floor(this.stageTime)}s`,
+      textCenterX,
+      py + 114
+    );
 
     ctx.fillStyle = '#94a3b8';
     ctx.font = '13px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.fillText(
-      isVictory ? 'Mecha-Bulldog defeated & FINISH reached!' : 'Hit spikes, lava, or enemies one too many times.',
-      W / 2,
-      py + 146
+      isVictory
+        ? 'Mecha-Bulldog defeated & FINISH reached!'
+        : `${hero.name} took one hit too many — try again!`,
+      textCenterX,
+      py + 150
     );
 
     ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 15px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillText('Press [SPACE], [ENTER], or [R] to Play Again', W / 2, py + 188);
+    ctx.font = 'bold 14px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText('[SPACE] / [ENTER] Play Again   |   [C] Switch Hero', textCenterX, py + 206);
     ctx.restore();
   }
 }

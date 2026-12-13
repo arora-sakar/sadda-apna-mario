@@ -1,13 +1,16 @@
 /**
- * Sprite Atlas Loader & Crisp Pixel Renderer
+ * Multi-Character & Tileset Sprite Atlas Loader + Crisp Pixel Renderer
  * Always renders with ctx.imageSmoothingEnabled = false.
  */
 
 export class SpriteAtlas {
   constructor(atlasData, images) {
     this.data = atlasData;
+    this.characters = atlasData.characters || [];
+    this.defaultCharacter = atlasData.defaultCharacter || (this.characters[0]?.id ?? 'sakar');
     this.sprites = atlasData.sprites;
     this.animations = atlasData.animations;
+    this.characterPoseAnimations = atlasData.characterPoseAnimations || {};
     this.images = images;
   }
 
@@ -39,6 +42,16 @@ export class SpriteAtlas {
     return new SpriteAtlas(atlasData, images);
   }
 
+  getCharacter(charId) {
+    return this.characters.find((c) => c.id === charId) || this.characters[0];
+  }
+
+  getCharacterSprite(charId, poseName) {
+    const candidate = `${charId}_${poseName}`;
+    if (this.sprites[candidate]) return candidate;
+    return `${this.defaultCharacter}_${poseName}`;
+  }
+
   getMeta(name) {
     return this.sprites[name];
   }
@@ -57,17 +70,6 @@ export class SpriteAtlas {
 
   /**
    * Draw a sprite crisply onto a Canvas 2D context.
-   *
-   * @param {CanvasRenderingContext2D} ctx
-   * @param {string} name
-   * @param {number} x - Screen/world X
-   * @param {number} y - Screen/world Y
-   * @param {object} [opts]
-   * @param {number} [opts.scale=1]
-   * @param {boolean} [opts.flipX=false]
-   * @param {'top-left'|'bottom-center'|'center'} [opts.anchor='top-left']
-   * @param {boolean} [opts.showBounds=false]
-   * @param {boolean} [opts.showHitbox=false]
    */
   draw(ctx, name, x, y, opts = {}) {
     const meta = this.sprites[name];
